@@ -1,0 +1,20 @@
+{
+  "name": "campus-event-hub",
+  "version": "1.0.0",
+  "description": "Campus Event Hub - full-stack application built with React, Express.js and MongoDB",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix backend run dev",
+    "dev:client": "npm --prefix frontend run dev",
+    "install-all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "e2e": "npm --prefix frontend run e2e",
+    "smoke": "npm --prefix backend run smoke"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

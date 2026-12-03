@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------
+   Design tokens (CSS variables).
+   Every component stylesheet uses these variables only, so switching
+   [data-theme="dark"] on <html> restyles the entire application.
+------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --text: #101828;
+  --muted: #5b6478;
+  --border: #e2e6f0;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --accent: #0891b2;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+
+  --shadow: 0 6px 20px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.16);
+  --radius: 14px;
+  --radius-sm: 9px;
+
+  --chart-1: #4f46e5;
+  --chart-2: #0891b2;
+  --chart-3: #f59e0b;
+  --chart-4: #16a34a;
+  --chart-5: #db2777;
+  --chart-6: #7c3aed;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a0f1f;
+  --surface: #141b31;
+  --surface-2: #1d2540;
+  --text: #e8ecf8;
+  --muted: #9aa4c0;
+  --border: #27304d;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-soft: #1e2647;
+  --accent: #22d3ee;
+
+  --success: #4ade80;
+  --success-soft: #10331f;
+  --danger: #f87171;
+  --danger-soft: #3b1414;
+  --warning: #fbbf24;
+  --warning-soft: #3a2a0a;
+
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+
+  --chart-1: #818cf8;
+  --chart-2: #22d3ee;
+  --chart-3: #fbbf24;
+  --chart-4: #4ade80;
+  --chart-5: #f472b6;
+  --chart-6: #a78bfa;
+}

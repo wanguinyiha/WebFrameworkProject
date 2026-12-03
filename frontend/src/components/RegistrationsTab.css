@@ -1,0 +1,32 @@
+.tab-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab-toolbar .btn {
+  align-self: flex-end;
+}
+
+.form-card {
+  margin-bottom: 1.25rem;
+}
+
+.cell-primary {
+  display: flex;
+  flex-direction: column;
+}
+
+.cell-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .tab-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,16 @@
+.spinner-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+}
+
+.spinner-block .spinner {
+  margin: 0;
+}
+
+.spinner-label {
+  font-size: 0.9rem;
+}
