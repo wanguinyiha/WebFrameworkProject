@@ -1,8 +1,6 @@
 import "./DataTable.css";
 
-// Reusable sortable table.
-// columns: [{ key, label, sortable, render }]
-// The parent owns the sort state so it can send it to the API.
+
 export default function DataTable({ columns, rows, sort, onSortChange, renderActions, emptyMessage = "No records found." }) {
   const handleSort = (key) => {
     if (!onSortChange) return;

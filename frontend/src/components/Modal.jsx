@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import "./Modal.css";
 
-// Accessible dialog shell used by the edit and create forms.
-// Closes on Escape key, on overlay click and via the × button.
+
 export default function Modal({ title, subtitle, onClose, children, footer }) {
   useEffect(() => {
     const onKeyDown = (event) => {

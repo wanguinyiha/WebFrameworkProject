@@ -7,7 +7,7 @@ const User = require("../models/User");
 const validate = require("../middleware/validate");
 const { protect } = require("../middleware/auth");
 
-// Creates a signed JSON Web Token for an authenticated user.
+
 function signToken(user) {
   return jwt.sign(
     { id: user._id, role: user.role },
@@ -16,7 +16,7 @@ function signToken(user) {
   );
 }
 
-// POST /api/auth/signup - create an account
+
 router.post(
   "/signup",
   [
@@ -38,7 +38,7 @@ router.post(
     try {
       const { name, email, password } = req.body;
 
-      // Friendly duplicate check (a unique index also protects us).
+      
       const existing = await User.findOne({ email });
       if (existing) {
         return res.status(409).json({
@@ -61,7 +61,7 @@ router.post(
   }
 );
 
-// POST /api/auth/login - verify credentials and return a token
+
 router.post(
   "/login",
   [
@@ -100,7 +100,6 @@ router.post(
   }
 );
 
-// GET /api/auth/me - returns the logged in user (used on page refresh)
 router.get("/me", protect, (req, res) => {
   res.json({ user: req.user });
 });

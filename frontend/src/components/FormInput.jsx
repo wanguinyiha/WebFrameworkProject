@@ -1,7 +1,5 @@
 import "./FormInput.css";
 
-// Reusable labelled input with inline error message.
-// Keeps every form looking and behaving the same way.
 export default function FormInput({
   label,
   error,

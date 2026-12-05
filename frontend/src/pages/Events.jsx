@@ -15,7 +15,7 @@ import "./Events.css";
 
 const PAGE_SIZE = 6;
 
-// Public catalogue of events: live search, category filter and paging.
+
 export default function Events() {
   const navigate = useNavigate();
   const toast = useToast();
@@ -50,7 +50,7 @@ export default function Events() {
   }, [page, debouncedSearch, category]);
 
   useEffect(() => {
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+ 
     load();
   }, [load]);
 

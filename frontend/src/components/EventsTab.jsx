@@ -16,8 +16,7 @@ import "./EventsTab.css";
 
 const PAGE_SIZE = 6;
 
-// Events tab: manage the events themselves (create, edit, delete)
-// with live search, category filtering and pagination.
+
 export default function EventsTab({ refreshKey, onChanged }) {
   const toast = useToast();
   const meta = useMeta();
@@ -55,19 +54,17 @@ export default function EventsTab({ refreshKey, onChanged }) {
   }, [page, debouncedSearch, category]);
 
   useEffect(() => {
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+
     load();
   }, [load, refreshKey]);
 
-  // Reload helper used by user actions (create, edit, delete).
+  
   const reload = () => {
     setLoading(true);
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+ 
     load();
   };
 
-  // Every query change goes back to the first page and shows the
-  // loading state while the API responds.
   const handleSearch = (value) => {
     setSearch(value);
     setPage(1);

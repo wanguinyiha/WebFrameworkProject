@@ -16,8 +16,11 @@ export default function Nav() {
       <div className="nav-inner">
         <Link to="/" className="nav-brand" onClick={closeMenu}>
           <span className="nav-logo">CEH</span>
-          <span className="nav-name">
-            Campus<span className="nav-name-accent">EventHub</span>
+          <span className="nav-name-wrap">
+            <span className="nav-name">
+              Campus<span className="nav-name-accent">EventHub</span>
+            </span>
+            <span className="nav-tagline">Student Events Portal</span>
           </span>
         </Link>
 

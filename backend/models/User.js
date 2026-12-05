@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
-// User account created through signup.
-// The password is stored as a bcrypt hash and is never returned by the API.
+
 const userSchema = new mongoose.Schema(
   {
     name: {
@@ -22,7 +21,7 @@ const userSchema = new mongoose.Schema(
     passwordHash: {
       type: String,
       required: true,
-      select: false, // never sent to the client unless explicitly requested
+      select: false, 
     },
     role: {
       type: String,
@@ -33,7 +32,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Remove the hash whenever a user document is converted to JSON.
+
 userSchema.set("toJSON", {
   transform: (_document, returned) => {
     delete returned.passwordHash;

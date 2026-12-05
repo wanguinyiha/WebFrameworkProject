@@ -12,10 +12,6 @@ const TABS = [
   { key: "events", label: "Events" },
 ];
 
-// Dashboard: organised navigation between the three data views.
-// The active tab lives in the URL (?tab=...) so it can be linked to
-// directly. `refreshKey` is bumped whenever data changes so every tab
-// reloads its numbers from MongoDB.
 export default function Dashboard() {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();

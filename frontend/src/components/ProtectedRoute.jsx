@@ -1,9 +1,7 @@
 import { Navigate, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
+ 
 
-// Route guard: visitors without a valid session are redirected to login.
-// The intended destination is kept in router state so the user is sent
-// back there after a successful login.
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
   const location = useLocation();

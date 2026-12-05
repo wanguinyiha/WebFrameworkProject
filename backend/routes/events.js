@@ -29,7 +29,7 @@ const eventRules = [
     .withMessage("Capacity must be a number between 1 and 5000"),
 ];
 
-// GET /api/events - list events with search, category filter, sorting and paging
+
 router.get("/", async (req, res, next) => {
   try {
     const { search, category, sort, page, limit } = req.query;
@@ -49,7 +49,7 @@ router.get("/", async (req, res, next) => {
       Event.countDocuments(filter),
     ]);
 
-    // Attach the number of active seats taken to every event card.
+  
     const counts = await Registration.aggregate([
       { $match: { status: "active", event: { $in: items.map((item) => item._id) } } },
       { $group: { _id: "$event", registered: { $sum: 1 } } },
@@ -73,7 +73,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// GET /api/events/:id - single event
+
 router.get("/:id", async (req, res, next) => {
   try {
     const event = await Event.findById(req.params.id);
@@ -84,7 +84,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /api/events - create (organizers only)
+
 router.post("/", protect, eventRules, validate, async (req, res, next) => {
   try {
     const { title, description, category, date, venue, capacity } = req.body;
@@ -103,7 +103,6 @@ router.post("/", protect, eventRules, validate, async (req, res, next) => {
   }
 });
 
-// PUT /api/events/:id - edit an event
 router.put("/:id", protect, eventRules, validate, async (req, res, next) => {
   try {
     const { title, description, category, date, venue, capacity } = req.body;
@@ -119,7 +118,7 @@ router.put("/:id", protect, eventRules, validate, async (req, res, next) => {
   }
 });
 
-// DELETE /api/events/:id - remove an event and its registrations
+
 router.delete("/:id", protect, async (req, res, next) => {
   try {
     const event = await Event.findByIdAndDelete(req.params.id);

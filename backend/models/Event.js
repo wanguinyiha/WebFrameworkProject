@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const { CATEGORIES } = require("../config/options");
 
-// An event that students can register for.
 const eventSchema = new mongoose.Schema(
   {
     title: {
@@ -46,7 +45,6 @@ const eventSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Fast lookups when the dashboard groups registrations by event.
 eventSchema.index({ title: "text", venue: "text" });
 
 module.exports = mongoose.model("Event", eventSchema);

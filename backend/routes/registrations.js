@@ -24,7 +24,7 @@ const registrationRules = [
   body("notes").optional().isLength({ max: 300 }).withMessage("Notes must be at most 300 characters"),
 ];
 
-// Counts how many active seats an event has already taken.
+
 async function seatsTaken(eventId, excludeId = null) {
   const match = { event: eventId, status: "active" };
   if (excludeId) match._id = { $ne: excludeId };
@@ -35,7 +35,7 @@ async function seatsTaken(eventId, excludeId = null) {
   return result ? result.total : 0;
 }
 
-// GET /api/registrations - list with search, filters, sorting and paging
+
 router.get("/", protect, async (req, res, next) => {
   try {
     const { search, department, event, status, sort, page, limit } = req.query;
@@ -73,7 +73,7 @@ router.get("/", protect, async (req, res, next) => {
   }
 });
 
-// POST /api/registrations - submit a new registration
+
 router.post("/", protect, registrationRules, validate, async (req, res, next) => {
   try {
     const { fullName, email, department, event, ticketType, status, notes } = req.body;
@@ -83,7 +83,7 @@ router.post("/", protect, registrationRules, validate, async (req, res, next) =>
       return res.status(404).json({ message: "That event no longer exists." });
     }
 
-    // Capacity check - never oversell an event.
+    
     const taken = await seatsTaken(chosen._id);
     if (status !== "waitlist" && taken >= chosen.capacity) {
       return res.status(409).json({
@@ -113,7 +113,7 @@ router.post("/", protect, registrationRules, validate, async (req, res, next) =>
   }
 });
 
-// PUT /api/registrations/:id - edit an existing record and save it back
+
 router.put("/:id", protect, registrationRules, validate, async (req, res, next) => {
   try {
     const existing = await Registration.findById(req.params.id);
@@ -128,8 +128,7 @@ router.put("/:id", protect, registrationRules, validate, async (req, res, next) 
       return res.status(404).json({ message: "That event no longer exists." });
     }
 
-    // Only block the change if this record would become an active seat
-    // beyond the capacity of the event.
+    
     const taken = await seatsTaken(chosen._id, existing._id);
     if (status !== "waitlist" && taken >= chosen.capacity) {
       return res.status(409).json({
@@ -146,7 +145,7 @@ router.put("/:id", protect, registrationRules, validate, async (req, res, next) 
     existing.status = status || existing.status;
     existing.notes = notes || "";
 
-    await existing.save(); // runs schema validators again
+    await existing.save(); 
     await existing.populate("event", "title date venue category");
 
     res.json({ message: "Registration updated successfully.", registration: existing });
@@ -155,7 +154,7 @@ router.put("/:id", protect, registrationRules, validate, async (req, res, next) 
   }
 });
 
-// DELETE /api/registrations/:id
+
 router.delete("/:id", protect, async (req, res, next) => {
   try {
     const deleted = await Registration.findByIdAndDelete(req.params.id);

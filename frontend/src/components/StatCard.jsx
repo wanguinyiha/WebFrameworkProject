@@ -1,6 +1,5 @@
 import "./StatCard.css";
 
-// Summary tile shown at the top of the dashboard.
 export default function StatCard({ label, value, hint, tone = "primary" }) {
   return (
     <div className={`stat-card stat-${tone}`}>

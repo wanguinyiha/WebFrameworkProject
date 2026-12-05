@@ -30,9 +30,7 @@ function toValues(registration) {
   };
 }
 
-// The submission form. It creates a new record through POST /api/registrations
-// or, when `registration` is passed, saves edits through PUT /api/registrations/:id.
-// `initialEvent` pre-selects an event (used by the "Register" buttons).
+
 export default function RegistrationForm({ events = [], registration, initialEvent = "", onSaved, onCancel, submitLabel }) {
   const toast = useToast();
   const meta = useMeta();

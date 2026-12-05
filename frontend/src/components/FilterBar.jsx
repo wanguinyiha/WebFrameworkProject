@@ -1,7 +1,6 @@
 import "./FilterBar.css";
 
-// Dropdown filters. `filters` describes the controls to render:
-// [{ key, label, options: [{ value, label }] }]
+
 export default function FilterBar({ filters, values, onChange, onClear }) {
   const hasFilters = Object.values(values).some(Boolean);
 

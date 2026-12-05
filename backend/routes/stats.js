@@ -4,8 +4,7 @@ const Event = require("../models/Event");
 const Registration = require("../models/Registration");
 const { protect } = require("../middleware/auth");
 
-// GET /api/stats/summary - one aggregation round trip that powers
-// the dashboard summary cards, charts and top-events list.
+
 router.get("/summary", protect, async (req, res, next) => {
   try {
     const sixMonthsAgo = new Date();
@@ -15,7 +14,7 @@ router.get("/summary", protect, async (req, res, next) => {
 
     const [totals, byCategory, byDepartment, byMonth, topEvents, recent] =
       await Promise.all([
-        // Summary cards
+        
         Registration.aggregate([
           {
             $facet: {
@@ -28,7 +27,7 @@ router.get("/summary", protect, async (req, res, next) => {
           },
         ]),
 
-        // Bar chart: registrations per event category
+        
         Registration.aggregate([
           { $lookup: { from: "events", localField: "event", foreignField: "_id", as: "ev" } },
           { $unwind: "$ev" },
@@ -36,13 +35,13 @@ router.get("/summary", protect, async (req, res, next) => {
           { $sort: { count: -1 } },
         ]),
 
-        // Pie chart: registrations per department
+        
         Registration.aggregate([
           { $group: { _id: "$department", count: { $sum: 1 } } },
           { $sort: { count: -1 } },
         ]),
 
-        // Line chart: registrations over the last 6 months
+        
         Registration.aggregate([
           { $match: { createdAt: { $gte: sixMonthsAgo } } },
           {
@@ -54,7 +53,7 @@ router.get("/summary", protect, async (req, res, next) => {
           { $sort: { _id: 1 } },
         ]),
 
-        // Top events table: which events attract the most people
+        
         Registration.aggregate([
           { $group: { _id: "$event", count: { $sum: 1 } } },
           { $sort: { count: -1 } },
@@ -64,7 +63,7 @@ router.get("/summary", protect, async (req, res, next) => {
           { $project: { count: 1, "event.title": 1, "event.date": 1, "event.venue": 1, "event.capacity": 1 } },
         ]),
 
-        // Recent activity feed
+        
         Registration.find()
           .sort({ createdAt: -1 })
           .limit(5)

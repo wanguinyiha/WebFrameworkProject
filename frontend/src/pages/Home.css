@@ -1,36 +1,62 @@
+.home {
+  overflow-x: clip;
+}
+
+
 .hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -2rem;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(15, 12, 50, 0.94) 0%,
+      rgba(15, 12, 50, 0.8) 45%,
+      rgba(15, 12, 50, 0.5) 100%
+    ),
+    url("/campus.jpg") center / cover no-repeat;
+  color: #fff;
+  padding: 5rem 0 7rem;
+}
+
+.hero-inner {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 2.5rem;
   align-items: center;
-  padding: 3.5rem 0 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
 .hero-eyebrow {
   display: inline-block;
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  color: #fbbf24;
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 1rem;
 }
 
 .hero-title {
-  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
+  color: #fff;
 }
 
 .hero-accent {
-  color: var(--primary);
+  color: #fbbf24;
 }
 
 .hero-text {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 1.05rem;
   margin: 1rem 0 1.75rem;
   max-width: 52ch;
@@ -46,6 +72,25 @@
   padding: 0.75rem 1.5rem;
 }
 
+.hero .btn:not(.btn-secondary) {
+  background: #fbbf24;
+  color: #0f0c32;
+}
+
+.hero .btn:not(.btn-secondary):hover {
+  background: #f59e0b;
+}
+
+.hero .btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.hero .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .hero-art {
   display: flex;
   justify-content: center;
@@ -53,15 +98,17 @@
 
 .hero-panel {
   width: min(360px, 100%);
-  background: linear-gradient(150deg, var(--primary), var(--accent));
-  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-top: 4px solid #fbbf24;
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
   padding: 1.5rem;
-  box-shadow: var(--shadow-lg);
-  transform: rotate(-2deg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
 .hero-panel-label {
-  color: rgba(255, 255, 255, 0.85);
+  color: #fbbf24;
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -91,6 +138,7 @@
 }
 .hero-bars span:nth-child(4) {
   animation-delay: 0.3s;
+  background: #fbbf24;
 }
 .hero-bars span:nth-child(5) {
   animation-delay: 0.4s;
@@ -102,11 +150,26 @@
   }
 }
 
+/* Feature cards overlap the bottom of the banner */
 .features {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.25rem;
-  padding-bottom: 2rem;
+  max-width: 1200px;
+  margin: -3.5rem auto 0;
+  padding: 0 1.25rem 3rem;
+}
+
+.feature {
+  border-top: 4px solid #fbbf24;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
 }
 
 .feature h3 {
@@ -122,15 +185,14 @@
 
 @media (max-width: 860px) {
   .hero {
+    padding: 3rem 0 6rem;
+  }
+
+  .hero-inner {
     grid-template-columns: 1fr;
-    padding-top: 2.5rem;
   }
 
   .hero-art {
     order: -1;
-  }
-
-  .hero-panel {
-    transform: none;
   }
 }

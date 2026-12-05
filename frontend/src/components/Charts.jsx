@@ -29,10 +29,7 @@ function EmptyChart({ message }) {
   return <div className="chart-empty">{message}</div>;
 }
 
-// Three responsive charts that summarise the registrations:
-// 1. line  - registrations over the last months
-// 2. bar   - registrations per event category
-// 3. pie   - registrations per department
+
 export default function Charts({ byMonth, byCategory, byDepartment }) {
   const hasData =
     (byMonth && byMonth.length) || (byCategory && byCategory.length) || (byDepartment && byDepartment.length);

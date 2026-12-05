@@ -24,35 +24,37 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <div className="hero-content">
-          <span className="hero-eyebrow">React · Express · MongoDB</span>
-          <h1 className="hero-title">
-            Every campus event, <span className="hero-accent">one hub</span>.
-          </h1>
-          <p className="hero-text">
-            Campus Event Hub brings event discovery, registrations and organisation analytics
-            together in a single responsive application.
-          </p>
+        <div className="hero-inner">
+          <div className="hero-content">
+            <span className="hero-eyebrow">Campus life · Events · Registrations</span>
+            <h1 className="hero-title">
+              Every campus event, <span className="hero-accent">one hub</span>.
+            </h1>
+            <p className="hero-text">
+              Campus Event Hub brings event discovery, registrations and organisation analytics
+              together in a single responsive application.
+            </p>
 
-          <div className="hero-actions">
-            <Link to="/events" className="btn hero-btn">
-              Browse events
-            </Link>
-            <Link to={user ? "/dashboard" : "/signup"} className="btn btn-secondary hero-btn">
-              {user ? "Open dashboard" : "Get started"}
-            </Link>
+            <div className="hero-actions">
+              <Link to="/events" className="btn hero-btn">
+                Browse events
+              </Link>
+              <Link to={user ? "/dashboard" : "/signup"} className="btn btn-secondary hero-btn">
+                {user ? "Open dashboard" : "Get started"}
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-panel">
-            <span className="hero-panel-label">Live dashboard</span>
-            <div className="hero-bars">
-              <span style={{ height: "45%" }} />
-              <span style={{ height: "70%" }} />
-              <span style={{ height: "35%" }} />
-              <span style={{ height: "88%" }} />
-              <span style={{ height: "60%" }} />
+          <div className="hero-art" aria-hidden="true">
+            <div className="hero-panel">
+              <span className="hero-panel-label">Live dashboard</span>
+              <div className="hero-bars">
+                <span style={{ height: "45%" }} />
+                <span style={{ height: "70%" }} />
+                <span style={{ height: "35%" }} />
+                <span style={{ height: "88%" }} />
+                <span style={{ height: "60%" }} />
+              </div>
             </div>
           </div>
         </div>

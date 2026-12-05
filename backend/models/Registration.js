@@ -1,8 +1,7 @@
 const mongoose = require("mongoose");
 const { DEPARTMENTS, TICKET_TYPES, STATUSES } = require("../config/options");
 
-// A student's registration for an event - the record created,
-// listed and edited from the dashboard.
+
 const registrationSchema = new mongoose.Schema(
   {
     fullName: {

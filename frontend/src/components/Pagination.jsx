@@ -1,6 +1,6 @@
 import "./Pagination.css";
 
-// Prev / page numbers / Next controls driven by the API pagination.
+
 export default function Pagination({ page, totalPages, total, onChange }) {
   if (!total || totalPages <= 1) {
     return total ? <p className="pagination-summary">{total} record(s)</p> : null;

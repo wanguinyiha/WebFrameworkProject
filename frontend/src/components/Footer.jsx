@@ -7,9 +7,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <p>
-          <strong>Campus Event Hub</strong> — Web Frameworks project (React · Express · MongoDB)
+          <strong>Campus<span className="footer-accent">EventHub</span></strong> · © {YEAR} All
+          rights reserved.
         </p>
-        <p className="footer-muted">© {YEAR} Campus Event Hub. Built for SFE coursework.</p>
       </div>
     </footer>
   );

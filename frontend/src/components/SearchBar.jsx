@@ -1,7 +1,6 @@
 import "./SearchBar.css";
 
-// Live search box. The typed value is debounced by the parent, so the
-// API is queried once the user stops typing instead of on every keystroke.
+
 export default function SearchBar({ value, onChange, placeholder = "Search...", label = "Search" }) {
   return (
     <div className="search-bar">

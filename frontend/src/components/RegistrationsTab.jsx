@@ -23,8 +23,7 @@ const formatDate = (value) => new Date(value).toLocaleDateString(undefined, {
   year: "numeric",
 });
 
-// Registrations tab: search + filter + sort + pagination over the
-// records stored in MongoDB, with create / edit / delete controls.
+
 export default function RegistrationsTab({ refreshKey, onChanged }) {
   const toast = useToast();
   const meta = useMeta();
@@ -70,7 +69,7 @@ export default function RegistrationsTab({ refreshKey, onChanged }) {
     }
   }, [page, sort, debouncedSearch, filters]);
 
-  // Load the events once (they fill the form dropdowns).
+
   useEffect(() => {
     eventsApi
       .list({ limit: 50, sort: "date" })
@@ -79,14 +78,14 @@ export default function RegistrationsTab({ refreshKey, onChanged }) {
   }, []);
 
   useEffect(() => {
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+ 
     load();
   }, [load, refreshKey]);
 
-  // Reload helper used by user actions (create, edit, delete).
+
   const reload = () => {
     setLoading(true);
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+ 
     load();
   };
 

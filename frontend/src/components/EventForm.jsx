@@ -22,8 +22,7 @@ const blank = {
   capacity: "",
 };
 
-// Create / edit form for an event. Posting to the API through the
-// shared client keeps validation and error messages consistent.
+
 export default function EventForm({ event, onSaved, onCancel }) {
   const toast = useToast();
   const meta = useMeta();

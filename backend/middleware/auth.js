@@ -1,9 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// JWT authentication middleware.
-// Expects:  Authorization: Bearer <token>
-// Attaches the current user document to req.user when the token is valid.
+
 async function protect(req, res, next) {
   try {
     const header = req.headers.authorization || "";
@@ -12,7 +10,7 @@ async function protect(req, res, next) {
       return res.status(401).json({ message: "Not authorized. Please log in." });
     }
 
-    const token = header.slice(7); // remove "Bearer "
+    const token = header.slice(7); 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const user = await User.findById(decoded.id);

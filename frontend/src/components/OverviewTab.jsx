@@ -27,7 +27,7 @@ export default function OverviewTab({ refreshKey }) {
   }, []);
 
   useEffect(() => {
- // oxlint-disable-next-line react/set-state-in-effect -- fetching data on mount or refresh
+ 
     load();
   }, [load, refreshKey]);
 
